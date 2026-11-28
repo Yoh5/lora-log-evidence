@@ -1,0 +1,13 @@
+{
+  "id": "axlaho/lora-a-train",
+  "title": "lora-a-train",
+  "code_file": "lora_train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["axlaho/lora-adaptateur-a-journaux"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

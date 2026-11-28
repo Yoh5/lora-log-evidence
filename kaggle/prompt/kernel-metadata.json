@@ -1,0 +1,13 @@
+{
+  "id": "axlaho/lora-a-prompt-baseline",
+  "title": "lora-a-prompt-baseline",
+  "code_file": "prompt_baseline.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["axlaho/lora-adaptateur-a-journaux"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
