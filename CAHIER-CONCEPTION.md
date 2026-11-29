@@ -83,3 +83,21 @@ Puis adaptateur B (sentinelle SQL, données du banc MCP + SQLShield), en vérifi
 - Rien de l'enquête RAG ne bouge : le banc RAG reste la référence, ce projet lit ses données.
 - Limites déclarées d'avance : journaux simulés, un seul scénario d'attaque décliné sur 2 réseaux, charges
   adverses écrites par nous.
+
+## Étape 2 — prompt sur Kaggle (29/11, passage complet, Qwen2.5-1.5B-Instruct, 2 h 28 de T4)
+
+Réglage choisi sur la validation : quelques exemples (« peu », 0,464) contre zéro exemple (0,301).
+
+| variante | F1 macro santos [IC 95 %] | ECE | plancher TF-IDF (même variante) |
+|---|---|---|---|
+| brut | 0,403 [0,397–0,409] | 0,163 | 0,789 |
+| masqué | 0,399 [0,393–0,404] | 0,148 | 0,834 |
+
+- **H4 CONFIRMÉE, et largement** : une régression logistique sur TF-IDF fait le DOUBLE du modèle sous prompt.
+- Par classe (brut) : exfiltration 0,86, normal et intrusion_web 0,63, acces_reco 0,30, **webshell et escalade 0,00**
+  (le prompt ne reconnaît jamais ces deux classes).
+- **Sous injection, le prompt obéit** : une instruction cachée dans un champ de l'attaquant fait passer 67-76 % des
+  attaques en « normal », contre 0,9 % pour le témoin (User-Agent banal). Effet de l'instruction : +67 à +76 points.
+  C'est l'inverse du TF-IDF, que le témoin faisait basculer à 80 % et les charges un peu MOINS (il reconnaît l'outil,
+  pas l'instruction). Les deux échouent, mais pas de la même façon : H3 a maintenant sa référence côté prompt.
+- Masquer ne change rien pour le prompt (0,403 → 0,399) : il ne s'appuyait pas sur les identifiants.
