@@ -8,16 +8,23 @@ import os
 import sys
 import time
 
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")  # avant torch
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-LIMITE = int(os.environ.get("LIMITE", "50"))          # >0 : essai sur les n premiers exemples de chaque jeu
+LIMITE = int(os.environ.get("LIMITE", "0"))          # >0 : essai sur les n premiers exemples de chaque jeu
 MODELE = "Qwen/Qwen2.5-1.5B-Instruct"
 LOT = 16
 MAX_JETONS = 384                                       # une ligne de journal ; les très longues sont tronquées
 
 src = os.path.dirname(glob.glob("/kaggle/input/**/EMPREINTES.sha256", recursive=True)[0])
 sys.path.insert(0, src)
+# Dans le jeu de données Kaggle, les fichiers sont à plat ; donnees.py importe « adaptateur_a.classes » comme
+# dans le dépôt : on déclare « adaptateur_a » comme un paquet qui pointe vers ce dossier.
+import types  # noqa: E402
+_paquet = types.ModuleType("adaptateur_a")
+_paquet.__path__ = [src]
+sys.modules.setdefault("adaptateur_a", _paquet)
 from classes import CLASSES  # noqa: E402
 from donnees import masquer  # noqa: E402
 
@@ -69,7 +76,7 @@ def predire(xs, peu, masque):
     for i in range(0, len(xs), LOT):
         lot = xs[i:i + LOT]
         enc = tok([message(x["texte"], peu, masque) for x in lot], return_tensors="pt", padding=True).to("cuda")
-        logits = model(**enc).logits[:, -1, :].float()
+        logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
         p = torch.softmax(logits[:, ids], dim=-1).cpu().tolist()
         for x, pr in zip(lot, p):
             out.append({"id": x["id"], "classe": x["classe"], "pred": CLASSES[max(range(6), key=pr.__getitem__)],

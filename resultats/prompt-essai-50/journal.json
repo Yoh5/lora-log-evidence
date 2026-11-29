@@ -1,0 +1,22 @@
+{
+ "modele": "Qwen/Qwen2.5-1.5B-Instruct",
+ "limite": 50,
+ "premiers_jetons": {
+  "normal": 8252,
+  "acces_reco": 265,
+  "intrusion_web": 58788,
+  "webshell": 21384,
+  "escalade": 649,
+  "exfiltration": 327
+ },
+ "durees_s": {
+  "validation_False": 4.246640920639038,
+  "validation_True": 10.157518148422241,
+  "test_False_False": 3.0015385150909424,
+  "test_False_True": 2.570525884628296,
+  "adverse_False": 2.904463529586792,
+  "test_True_False": 11.344589710235596,
+  "test_True_True": 9.00439167022705,
+  "adverse_True": 12.127670526504517
+ }
+}

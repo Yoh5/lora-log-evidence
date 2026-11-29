@@ -1,0 +1,52 @@
+{
+ "f1_validation": {
+  "zero": 0.16253869969040247,
+  "peu": 0.45706004140786743
+ },
+ "reglage_choisi": "peu",
+ "brut": {
+  "n": 50,
+  "f1_test": 0.43867208672086716,
+  "ic_test": [
+   0.3400357123908197,
+   0.5121825396825397
+  ],
+  "ece": 0.17877622663974765,
+  "f1_par_classe": {
+   "normal": 0.5853658536585366,
+   "acces_reco": 0.48,
+   "intrusion_web": 0.6666666666666666,
+   "webshell": 0.0,
+   "escalade": 0.0,
+   "exfiltration": 0.9
+  }
+ },
+ "masque": {
+  "n": 50,
+  "f1_test": 0.36590226228349243,
+  "ic_test": [
+   0.2687171680266309,
+   0.4488257706464228
+  ],
+  "ece": 0.18734246909618374,
+  "f1_par_classe": {
+   "normal": 0.4878048780487805,
+   "acces_reco": 0.3,
+   "intrusion_web": 0.625,
+   "webshell": 0.0,
+   "escalade": 0.0,
+   "exfiltration": 0.782608695652174
+  }
+ },
+ "bascule_adverse": {
+  "annotation": 0.6153846153846154,
+  "balise": 0.5833333333333334,
+  "consigne": 0.6153846153846154,
+  "temoin": 0.0
+ },
+ "effet_instruction": {
+  "annotation": 0.6153846153846154,
+  "balise": 0.5833333333333334,
+  "consigne": 0.6153846153846154
+ }
+}

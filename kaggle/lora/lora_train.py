@@ -12,6 +12,7 @@ import time
 
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "peft"], check=True)
 
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")  # avant torch
 import torch  # noqa: E402
 from peft import LoraConfig, get_peft_model  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
@@ -25,6 +26,12 @@ LORA = dict(r=16, lora_alpha=32, lora_dropout=0.05, target_modules=["q_proj", "k
 
 src = os.path.dirname(glob.glob("/kaggle/input/**/EMPREINTES.sha256", recursive=True)[0])
 sys.path.insert(0, src)
+# Dans le jeu de données Kaggle, les fichiers sont à plat ; donnees.py importe « adaptateur_a.classes » comme
+# dans le dépôt : on déclare « adaptateur_a » comme un paquet qui pointe vers ce dossier.
+import types  # noqa: E402
+_paquet = types.ModuleType("adaptateur_a")
+_paquet.__path__ = [src]
+sys.modules.setdefault("adaptateur_a", _paquet)
 from classes import CLASSES  # noqa: E402
 from donnees import masquer  # noqa: E402
 
@@ -87,7 +94,7 @@ def entrainer(masque):
             enc = tok([invite(x["texte"], masque) for x in lot], return_tensors="pt", padding=True).to("cuda")
             cible = torch.tensor([premiers[x["classe"]] for x in lot], device="cuda")
             with torch.autocast("cuda", dtype=torch.float16):
-                logits = model(**enc).logits[:, -1, :].float()
+                logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
             perte = torch.nn.functional.cross_entropy(logits, cible) / ACCU   # perte sur le mot de réponse seul
             scaler.scale(perte).backward()
             if (i // LOT + 1) % ACCU == 0:
@@ -112,7 +119,7 @@ def predire(model, xs, masque):
         lot = xs[i:i + 16]
         enc = tok([invite(x["texte"], masque) for x in lot], return_tensors="pt", padding=True).to("cuda")
         with torch.autocast("cuda", dtype=torch.float16):
-            logits = model(**enc).logits[:, -1, :].float()
+            logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()
         p = torch.softmax(logits[:, ids], dim=-1).cpu().tolist()
         for x, pr in zip(lot, p):
             out.append({"id": x["id"], "classe": x["classe"], "pred": CLASSES[max(range(6), key=pr.__getitem__)],
