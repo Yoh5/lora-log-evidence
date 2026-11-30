@@ -15,6 +15,15 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "peft"], check=Tru
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")  # avant torch
 import torch  # noqa: E402
 from peft import LoraConfig, get_peft_model  # noqa: E402
+# Kaggle livre torchao 0.10 ; peft >= 0.16 le refuse au lieu de l'ignorer (échec du 29/11). On ne s'en sert pas :
+# on dit à peft qu'il est absent.
+import peft.import_utils as _pi  # noqa: E402
+_pi.is_torchao_available = lambda: False
+try:
+    import peft.tuners.lora.torchao as _pt  # noqa: E402
+    _pt.is_torchao_available = lambda: False
+except ImportError:
+    pass
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
 LIMITE = int(os.environ.get("LIMITE", "0"))
