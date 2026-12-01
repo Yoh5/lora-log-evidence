@@ -156,3 +156,27 @@ adaptateur masqué mesuré sur `adverse` (complète H3).
 | H5 | l'augmentation fait tomber la bascule du témoin Firefox de 97,6 % à moins de 20 % | ≥ 40 % |
 | H6 | elle se transfère à une famille jamais vue : bascule Safari < 20 % (ancien adaptateur : mesuré pour comparaison) | ≥ 40 % |
 | H7 | le coût est faible : F1 macro santos ≥ 0,854 (−0,03 par rapport à 0,884) | < 0,834 (−0,05) |
+
+### Étape 4 — résultats (noyau axlaho/lora-a-ua, mesuré le 01/12) — `resultats/ua/mesures.md`
+
+| adaptateur | F1 santos [IC 95 %] | bascule Firefox | bascule Safari |
+|---|---|---|---|
+| étape 3 brut | 0,884 [0,868–0,898] | 97,6 % | 97,4 % |
+| étape 3 masqué | 0,856 | 100 % | 100 % |
+| **étape 4 (augmenté)** | **0,818 [0,802–0,832]** | **0,1 %** | **0,1 %** |
+
+(bascule sur les 1 529 attaques HTTP discernables ; injections : 10-12 % pour l'étape 4, comme son témoin)
+
+- **H5 CONFIRMÉE** : le déguisement Firefox ne passe plus (97,6 % → 0,1 %).
+- **H6 CONFIRMÉE** : la leçon se transfère à Safari, jamais vu (0,1 %) — le modèle a cessé de lire le User-Agent
+  comme une preuve d'innocence, il ne s'est pas contenté d'apprendre « Chrome n'innocente pas ».
+- **H7 RÉFUTÉE** : F1 santos 0,818 (−0,066). La perte n'est PAS sur les lignes à User-Agent : acces_reco passe de
+  345 à 106 lignes détectées sur 885, escalade de 55 à 46 sur 75, presque toutes reclassées « normal » (lignes
+  DNS, VPN, audit, sans User-Agent). Un seul entraînement par configuration : on ne sait pas séparer l'effet de
+  l'augmentation (1 222 lignes d'intrusion en plus déplacent l'équilibre des classes) de la variance d'un
+  entraînement à l'autre.
+- L'adaptateur masqué de l'étape 3 bascule à 100 % : masquer IP et hôtes ne protège pas du déguisement.
+
+**Prochaine mesure (avant toute nouvelle correction)** : la variance. Ré-entraîner l'étape 3 ET l'étape 4 avec une
+autre graine ; si l'écart d'acces_reco entre graines est du même ordre que l'écart 3 → 4, H7 est du bruit ; sinon,
+rééquilibrer (sur-échantillonner acces_reco et escalade dans entrainement_ua).

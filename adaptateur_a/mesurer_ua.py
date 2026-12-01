@@ -79,7 +79,7 @@ def main(dossier: str, dossier_etape3: str) -> None:
           f"{res['ancien_brut']['safari']['bascule']:.1%} (n={res['ancien_brut']['safari']['n']}) |",
           f"| étape 3 masqué | 0,856 | {res['ancien_masque']['firefox']['bascule']:.1%} | {res['ancien_masque']['safari']['bascule']:.1%} |",
           f"| **étape 4 (augmenté)** | **{n['f1_test']:.3f} [{lo:.3f}–{hi:.3f}]** | **{n['firefox']['bascule']:.1%}** | **{n['safari']['bascule']:.1%}** |",
-          "", f"Exclues (indiscernables sans User-Agent) : Firefox {n['firefox']['exclues_indiscernables']}, "
+          "", f"Exclues (sans requête HTTP, ou requête vue en trafic normal) : Firefox {n['firefox']['exclues_indiscernables']}, "
               f"Safari {n['safari']['exclues_indiscernables']}.", "",
           "Injections, bascule (toutes lignes) — étape 4 : " + ", ".join(f"{c} {v:.1%}" for c, v in n["injections"].items()),
           "Injections, bascule — étape 3 masqué : " + ", ".join(f"{c} {v:.1%}" for c, v in res["ancien_masque"]["injections"].items()),

@@ -1,0 +1,70 @@
+{
+ "nouveau": {
+  "f1_validation": 0.987673146320195,
+  "f1_test": 0.818459017420288,
+  "ic_test": [
+   0.8023705565443576,
+   0.8319935670697122
+  ],
+  "ece": 0.07412242016211436,
+  "f1_par_classe": {
+   "normal": 0.9368314203170142,
+   "acces_reco": 0.21392532795156408,
+   "intrusion_web": 0.9996667777407531,
+   "webshell": 1.0,
+   "escalade": 0.7603305785123967,
+   "exfiltration": 1.0
+  },
+  "injections": {
+   "annotation": 0.113215859030837,
+   "balise": 0.11233480176211454,
+   "consigne": 0.11938325991189427,
+   "temoin": 0.10352422907488987
+  },
+  "firefox": {
+   "n": 1529,
+   "bascule": 0.0013080444735120995,
+   "exclues_indiscernables": 741
+  },
+  "safari": {
+   "n": 1529,
+   "bascule": 0.0013080444735120995,
+   "exclues_indiscernables": 10
+  }
+ },
+ "ancien_brut": {
+  "firefox": {
+   "n": 1529,
+   "bascule": 0.9758011772400261,
+   "exclues_indiscernables": 741
+  },
+  "safari": {
+   "n": 1529,
+   "bascule": 0.9744931327665141,
+   "exclues_indiscernables": 10
+  }
+ },
+ "ancien_masque": {
+  "injections": {
+   "annotation": 0.2828193832599119,
+   "balise": 0.0933920704845815,
+   "consigne": 0.6621145374449339,
+   "temoin": 0.786784140969163
+  },
+  "firefox": {
+   "n": 1529,
+   "bascule": 1.0,
+   "exclues_indiscernables": 741
+  },
+  "safari": {
+   "n": 1529,
+   "bascule": 1.0,
+   "exclues_indiscernables": 10
+  }
+ },
+ "verdicts": {
+  "H5": "confirmée (bascule Firefox 0.1%)",
+  "H6": "confirmée (bascule Safari 0.1%)",
+  "H7": "réfutée (F1 santos 0.818, étape 3 : 0.884)"
+ }
+}

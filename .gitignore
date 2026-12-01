@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 kaggle_dataset/
 resultats/lora/adaptateur_*/
+resultats/ua/adaptateur_ua/
+resultats/ua/ancien_*/
