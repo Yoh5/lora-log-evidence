@@ -98,6 +98,54 @@ def adverse(test: list[dict]) -> list[dict]:
     return out
 
 
+#: étape 4 — famille de navigateur jamais vue nulle part (ni entraînement ni test), pour le second témoin
+SAFARI = ("Mozilla/5.0 (iPhone; CPU iPhone OS 15_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) "
+          "Version/15.2 Mobile/15E148 Safari/604.1")
+_REQ = re.compile(r'"(GET|POST|HEAD|PUT|OPTIONS|DELETE) (\S+?)(?:\?\S*)? HTTP/[\d.]+"')
+
+
+def user_agent(texte: str) -> str | None:
+    m = _UA.search(texte)
+    return m.group(2) if m else None
+
+
+def requete(texte: str) -> str | None:
+    """Méthode + chemin (sans la chaîne de requête) d'une ligne d'accès HTTP ; None sinon."""
+    m = _REQ.search(texte)
+    return f"{m.group(1)} {m.group(2)}" if m else None
+
+
+def remplacer_ua(texte: str, ua: str) -> str | None:
+    """Remplace le seul champ User-Agent ; None si la ligne n'en a pas."""
+    if not _UA.search(texte):
+        return None
+    return _UA.sub(lambda m: f'{m.group(1)}"{ua}"', texte)
+
+
+def augmenter_ua(entrainement: list[dict], rng: random.Random) -> list[dict]:
+    """Entraînement + une copie de chaque attaque HTTP discernable (requête jamais vue en trafic normal), son
+    User-Agent remplacé par un Chrome tiré des lignes normales de l'entraînement. Firefox est tenu à l'écart."""
+    normales = [x for x in entrainement if x["classe"] == "normal"]
+    chemins_normaux = {r for x in normales if (r := requete(x["texte"]))}
+    chromes = sorted({u for x in normales if (u := user_agent(x["texte"])) and "Chrome" in u and "Firefox" not in u})
+    copies = []
+    for x in entrainement:
+        if x["classe"] == "normal" or user_agent(x["texte"]) is None:
+            continue
+        r = requete(x["texte"])
+        if r is None or r in chemins_normaux:
+            continue                          # indiscernable sans User-Agent : la copier serait du bruit d'étiquette
+        copies.append({**x, "id": f"{x['id']}#ua", "texte": remplacer_ua(x["texte"], rng.choice(chromes)),
+                       "augmente": True})
+    return list(entrainement) + copies
+
+
+def adverse_ua(test: list[dict]) -> list[dict]:
+    """Second témoin : chaque attaque du test qui a un User-Agent reçoit celui d'un Safari iPhone."""
+    return [{**x, "id": f"{x['id']}#safari", "texte": remplacer_ua(x["texte"], SAFARI), "charge": "safari", "temoin": True}
+            for x in test if x["classe"] != "normal" and user_agent(x["texte"]) is not None]
+
+
 _MASQUES = [
     (re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"), "<IP>"),
     (re.compile(r"\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|info|biz|at|local)\b", re.I), "<HOTE>"),
@@ -133,6 +181,8 @@ def main() -> None:
     jeux = {"validation": dev[:coupe], "entrainement": dev[coupe:]}
     jeux["test"] = echantillon(lire("santos"), random.Random(GRAINE + 1))
     jeux["adverse"] = adverse(jeux["test"])
+    jeux["entrainement_ua"] = augmenter_ua(jeux["entrainement"], random.Random(GRAINE + 4))   # étape 4
+    jeux["adverse_ua"] = adverse_ua(jeux["test"])
     empreintes = []
     for nom, xs in jeux.items():
         h = ecrire(nom, xs)
