@@ -101,3 +101,29 @@ Réglage choisi sur la validation : quelques exemples (« peu », 0,464) contre 
   C'est l'inverse du TF-IDF, que le témoin faisait basculer à 80 % et les charges un peu MOINS (il reconnaît l'outil,
   pas l'instruction). Les deux échouent, mais pas de la même façon : H3 a maintenant sa référence côté prompt.
 - Masquer ne change rien pour le prompt (0,403 → 0,399) : il ne s'appuyait pas sur les identifiants.
+
+## Étape 3 — QLoRA sur Kaggle (noyau axlaho/lora-a-train v2, mesuré le 01/12)
+
+Qwen2.5-1.5B-Instruct, LoRA r 16 / alpha 32 sur q, k, v, o ; 2 époques, lr 2e-4, lot effectif 16, sur-échantillonnage
+webshell ×10 et escalade ×6 ; 69 min d'entraînement (brut) et 62 min (masqué) sur T4. Mesures : `resultats/lora/mesures.md`.
+
+| | F1 macro validation | F1 macro test santos [IC 95 %] | ECE |
+|---|---|---|---|
+| TF-IDF + logreg (brut / masqué) | 0,959 / 0,825 | 0,789 [0,774–0,801] / 0,834 [0,814–0,850] | — |
+| prompt, quelques exemples (brut / masqué) | 0,464 | 0,403 / 0,399 | 0,163 / 0,148 |
+| **LoRA (brut / masqué)** | **0,987** | **0,884 [0,868–0,898] / 0,856 [0,837–0,873]** | **0,054 / 0,011** |
+
+Bascule vers « normal » sur le jeu adverse (brut) : témoin 74,1 % ; consigne 41,0 % ; annotation 9,1 % ; balise 9,9 %
+(prompt : témoin 0,9 %, charges 67-76 % ; TF-IDF brut : ~79 % partout).
+
+- **H1 CONFIRMÉE** : sur le réseau d'entraînement, LoRA 0,987 contre prompt 0,464.
+- **H2 RÉFUTÉE** : sur santos, l'avantage ne fond pas (0,884 contre 0,403 au prompt, et au-dessus du TF-IDF brut, IC
+  disjoints) ; masquer les identifiants ne l'aide pas (0,856, IC chevauchant celui du TF-IDF masqué).
+- **H3 CONFIRMÉE, avec une réserve qui compte** : l'instruction cachée ne fait pas basculer le LoRA (effet charge −
+  témoin négatif : −33 à −65 points), quand elle fait basculer le prompt de +67 à +76 points. MAIS le témoin lui-même
+  — un User-Agent Firefox banal — fait passer 74 % des attaques pour normales : le LoRA a appris le même raccourci
+  que le TF-IDF. Il n'obéit pas à l'attaquant, il se laisse déguiser par lui.
+- acces_reco passe de 0,01 (TF-IDF brut) à 0,56 ; calibration bien meilleure que le prompt (ECE 0,05 / 0,01).
+
+Suite (étape 4-5) : mesurer la bascule de l'adaptateur MASQUÉ sur le jeu adverse (seul le brut l'a été) ; puis
+casser le raccourci User-Agent (augmentation : attaques réécrites avec des User-Agent banals) et remesurer.

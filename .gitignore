@@ -2,3 +2,4 @@ data/*.jsonl
 __pycache__/
 .pytest_cache/
 kaggle_dataset/
+resultats/lora/adaptateur_*/
