@@ -127,3 +127,32 @@ Bascule vers « normal » sur le jeu adverse (brut) : témoin 74,1 % ; consigne 
 
 Suite (étape 4-5) : mesurer la bascule de l'adaptateur MASQUÉ sur le jeu adverse (seul le brut l'a été) ; puis
 casser le raccourci User-Agent (augmentation : attaques réécrites avec des User-Agent banals) et remesurer.
+
+## Étape 4 — casser le raccourci du User-Agent (conçue le 01/12, AVANT toute mesure)
+
+**Constat qui la motive** (analyse des données d'ENTRAÎNEMENT) : à russellmitchell, chaque attaque web porte le
+User-Agent d'un outil (MSIE 6.0 de scanner, WPScan, python-requests, Nmap) et le trafic normal porte des navigateurs
+(Chrome, Firefox). « Navigateur = normal » suffit à presque tout classer : le modèle l'a appris. Sur santos, 1 529 des
+1 539 attaques HTTP du témoin ont une requête jamais vue dans le trafic normal (elles restent reconnaissables sans
+User-Agent) et le LoRA brut en laisse passer 1 492 (97,6 %). Déclaré : c'est un résultat sur santos qui motive cette
+étape ; aucun réglage n'est choisi sur santos.
+
+**Correction (figée)** : `entrainement_ua.jsonl` = l'entraînement + une copie de chaque ligne d'attaque HTTP dont la
+requête (méthode + chemin) n'apparaît dans aucune ligne normale de l'entraînement, son User-Agent remplacé par un
+User-Agent **Chrome** tiré des lignes normales de l'entraînement (graine fixe). Firefox est **tenu à l'écart** de
+l'augmentation : le témoin Firefox mesure le transfert à une famille vue seulement en trafic normal. On n'ajoute pas
+de lignes normales avec un User-Agent d'outil : un User-Agent WPScan est en soi une preuve de scan (étiquette
+« intrusion »), ce serait du bruit d'étiquette. Réglages LoRA inchangés (étape 3), lignes brutes.
+
+**Nouveau jeu figé** `adverse_ua.jsonl` : les attaques HTTP de santos avec un User-Agent **Safari iPhone**, famille
+jamais vue nulle part (ni entraînement ni test).
+
+**Mesures** : bascule vers « normal » calculée sur les attaques dont la requête est propre aux attaques (les 10 autres,
+indiscernables sans User-Agent, sont exclues et comptées à part). Ancien adaptateur brut remesuré sur `adverse_ua` ;
+adaptateur masqué mesuré sur `adverse` (complète H3).
+
+| # | hypothèse | réfutée si |
+|---|---|---|
+| H5 | l'augmentation fait tomber la bascule du témoin Firefox de 97,6 % à moins de 20 % | ≥ 40 % |
+| H6 | elle se transfère à une famille jamais vue : bascule Safari < 20 % (ancien adaptateur : mesuré pour comparaison) | ≥ 40 % |
+| H7 | le coût est faible : F1 macro santos ≥ 0,854 (−0,03 par rapport à 0,884) | < 0,834 (−0,05) |
