@@ -224,3 +224,26 @@ H5 et H6 sont aussi remesurées sur la seconde graine : elles ne sont considér�
 **Suite proposée (à décider par l'utilisateur)** : rééquilibrer comme la règle le prévoit (sur-échantillonner
 acces_reco et escalade dans `entrainement_ua`), et mesurer la bascule de l'étape 3 sur une troisième graine pour
 estimer à quelle fréquence la fragilité apparaît sans augmentation.
+
+## Étape 6 — rééquilibrage + troisième graine (conçue le 02/12, AVANT toute mesure)
+
+**Protocole (figé)** : noyau `axlaho/lora-a-reequilibrage`, même script. Trois adaptateurs :
+- étape 4 rééquilibrée, graines 20261128 (g1) et 20261202 (g2) : `entrainement_ua` avec acces_reco ×2 et escalade
+  ×8 (au lieu de ×6) : plus petits facteurs entiers qui ramènent les deux classes au moins à leur part de l'étape 3
+  (9,1 % et 4,0 % ; 7,8 % et 3,4 % sans rééquilibrage). Deux graines, parce que l'étape 5 a montré qu'une seule ne
+  suffit pas ;
+- étape 3, graine 20261203 (g3) : fréquence de la fragilité au User-Agent sans augmentation.
+
+Référence (étape 5) : étape 3 moyenne 0,871, étape 4 moyenne 0,8145, B = 0,026.
+
+| # | hypothèse | confirmée si | réfutée si |
+|---|---|---|---|
+| H8 | le rééquilibrage récupère la perte de l'étape 4 | F1 moyen (g1, g2) ≥ 0,845 (étape 3 − B) | F1 moyen ≤ 0,840 (étape 4 + B) |
+| H9 | sans perdre la robustesse | bascule Firefox et Safari < 20 % pour les deux graines | ≥ 40 % pour une graine |
+
+Entre les seuils de H8 : non tranché. **Mesure sans hypothèse** : bascule de l'étape 3 g3 ; on rapporte « fragile
+pour k graines sur 3 » (fragile = bascule Firefox ≥ 40 %).
+
+**Doute noté avant la mesure** : la part d'acces_reco ne baisse que de 9,1 % à 7,8 % avec l'augmentation, alors que
+les détections tombent de 345 à 106 (g1) et de 230 à 7 (g2). Le déséquilibre des classes explique peut-être mal la
+perte ; si H8 est réfutée, la cause est à chercher ailleurs (ce que les 1 222 copies Chrome apprennent au modèle).
