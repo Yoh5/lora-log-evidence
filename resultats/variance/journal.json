@@ -1,0 +1,30 @@
+{
+ "modele": "Qwen/Qwen2.5-1.5B-Instruct",
+ "graine": 20261202,
+ "limite": 0,
+ "lora": {
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj"
+  ],
+  "task_type": "CAUSAL_LM"
+ },
+ "epoques": 2,
+ "lr": 0.0002,
+ "lot_effectif": 16,
+ "sur_echantillon": {
+  "webshell": 10,
+  "escalade": 6
+ },
+ "durees_s": {
+  "entrainement_g2_etape3": 3695.370107650757,
+  "total_g2_etape3": 5121.840698719025,
+  "entrainement_g2_etape4": 4235.954436779022,
+  "total_g2_etape4": 5661.810499191284
+ }
+}

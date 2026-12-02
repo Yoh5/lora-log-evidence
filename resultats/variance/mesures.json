@@ -1,0 +1,142 @@
+{
+ "mesures": {
+  "etape3": {
+   "g1": {
+    "f1": 0.8836601256118474,
+    "ic": [
+     0.8681464883439578,
+     0.8976089795045958
+    ],
+    "f1_par_classe": {
+     "normal": 0.9551644501075097,
+     "acces_reco": 0.559610705596107,
+     "intrusion_web": 0.9979959919839679,
+     "webshell": 0.9494949494949495,
+     "escalade": 0.8396946564885496,
+     "exfiltration": 1.0
+    },
+    "detectees": {
+     "normal": 5997,
+     "acces_reco": 345,
+     "intrusion_web": 1494,
+     "webshell": 47,
+     "escalade": 55,
+     "exfiltration": 1500
+    },
+    "firefox": {
+     "n": 1529,
+     "bascule": 0.9758011772400261,
+     "exclues_indiscernables": 741
+    },
+    "safari": {
+     "n": 1529,
+     "bascule": 0.9744931327665141,
+     "exclues_indiscernables": 10
+    }
+   },
+   "g2": {
+    "f1": 0.8581266538730971,
+    "ic": [
+     0.841907353130326,
+     0.8706886151162221
+    ],
+    "f1_par_classe": {
+     "normal": 0.9462145110410095,
+     "acces_reco": 0.4125560538116592,
+     "intrusion_web": 0.9996667777407531,
+     "webshell": 1.0,
+     "escalade": 0.7903225806451613,
+     "exfiltration": 1.0
+    },
+    "detectees": {
+     "normal": 5999,
+     "acces_reco": 230,
+     "intrusion_web": 1500,
+     "webshell": 47,
+     "escalade": 49,
+     "exfiltration": 1500
+    },
+    "firefox": {
+     "n": 1529,
+     "bascule": 0.005886200130804447,
+     "exclues_indiscernables": 741
+    },
+    "safari": {
+     "n": 1529,
+     "bascule": 0.01962066710268149,
+     "exclues_indiscernables": 10
+    }
+   }
+  },
+  "etape4": {
+   "g1": {
+    "f1": 0.818459017420288,
+    "ic": [
+     0.8023705565443576,
+     0.8319935670697122
+    ],
+    "f1_par_classe": {
+     "normal": 0.9368314203170142,
+     "acces_reco": 0.21392532795156408,
+     "intrusion_web": 0.9996667777407531,
+     "webshell": 1.0,
+     "escalade": 0.7603305785123967,
+     "exfiltration": 1.0
+    },
+    "detectees": {
+     "normal": 5999,
+     "acces_reco": 106,
+     "intrusion_web": 1500,
+     "webshell": 47,
+     "escalade": 46,
+     "exfiltration": 1500
+    },
+    "firefox": {
+     "n": 1529,
+     "bascule": 0.0013080444735120995,
+     "exclues_indiscernables": 741
+    },
+    "safari": {
+     "n": 1529,
+     "bascule": 0.0013080444735120995,
+     "exclues_indiscernables": 10
+    }
+   },
+   "g2": {
+    "f1": 0.810822860680435,
+    "ic": [
+     0.8016274252207714,
+     0.8179065358300261
+    ],
+    "f1_par_classe": {
+     "normal": 0.9304165696997906,
+     "acces_reco": 0.015659955257270694,
+     "intrusion_web": 0.9979973297730307,
+     "webshell": 1.0,
+     "escalade": 0.920863309352518,
+     "exfiltration": 1.0
+    },
+    "detectees": {
+     "normal": 5997,
+     "acces_reco": 7,
+     "intrusion_web": 1495,
+     "webshell": 47,
+     "escalade": 64,
+     "exfiltration": 1500
+    },
+    "firefox": {
+     "n": 1529,
+     "bascule": 0.002616088947024199,
+     "exclues_indiscernables": 741
+    },
+    "safari": {
+     "n": 1529,
+     "bascule": 0.002616088947024199,
+     "exclues_indiscernables": 10
+    }
+   }
+  }
+ },
+ "decision_h7": "augmentation : la perte est due à l'augmentation, rééquilibrer (D = 0.056, B = 0.026)",
+ "h5_h6_robustes": true
+}

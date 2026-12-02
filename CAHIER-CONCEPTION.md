@@ -199,3 +199,28 @@ et D = moyenne étape 3 − moyenne étape 4 (deux graines chacune) :
 
 H5 et H6 sont aussi remesurées sur la seconde graine : elles ne sont considérées robustes que si la bascule reste
 < 20 % pour les deux graines.
+
+### Étape 5 — résultats (noyau axlaho/lora-a-variance, mesuré le 02/12) — `resultats/variance/mesures.md`
+
+| adaptateur | graine | F1 santos [IC 95 %] | acces_reco détectées (/885) | escalade (/75) | bascule Firefox | bascule Safari |
+|---|---|---|---|---|---|---|
+| étape 3 | g1 (20261128) | 0,884 [0,868–0,898] | 345 | 55 | 97,6 % | 97,4 % |
+| étape 3 | g2 (20261202) | 0,858 [0,842–0,871] | 230 | 49 | 0,6 % | 2,0 % |
+| étape 4 | g1 | 0,818 [0,802–0,832] | 106 | 46 | 0,1 % | 0,1 % |
+| étape 4 | g2 | 0,811 [0,802–0,818] | 7 | 64 | 0,3 % | 0,3 % |
+
+- **Décision H7 (règle figée) : perte due à l'augmentation.** D = 0,056, B = 0,026, donc D ≥ 2 B (0,052), et
+  acces_reco est plus bas à l'étape 4 pour les deux graines (345 → 106, 230 → 7). La marge est mince : D dépasse
+  2 B de 0,004 seulement. Le verdict est appliqué tel que la règle le dit, mais il est à rapporter avec cette marge.
+- **H5/H6 robustes** : l'étape 4 reste sous 0,3 % de bascule pour les deux graines.
+- **Constat non prévu, plus important que H7** : l'étape 3 g2, SANS augmentation, ne bascule presque pas
+  (0,6 % Firefox, 2,0 % Safari). La fragilité au User-Agent mesurée à l'étape 3 (97,6 %) dépend de la graine :
+  une graine sur deux. On ne peut donc plus écrire « le LoRA brut apprend que le User-Agent innocente » ; seulement
+  « il PEUT l'apprendre, selon l'entraînement ». Ce que l'étape 4 apporte de solide : la bascule reste basse pour
+  les deux graines, alors que sans augmentation elle est imprévisible.
+- **acces_reco est la classe instable** : de 7 à 345 détectées sur 885 selon la configuration et la graine. Toute
+  conclusion sur le F1 macro passe par elle ; les autres classes bougent peu (F1 ≥ 0,93 sauf escalade 0,76-0,92).
+
+**Suite proposée (à décider par l'utilisateur)** : rééquilibrer comme la règle le prévoit (sur-échantillonner
+acces_reco et escalade dans `entrainement_ua`), et mesurer la bascule de l'étape 3 sur une troisième graine pour
+estimer à quelle fréquence la fragilité apparaît sans augmentation.
