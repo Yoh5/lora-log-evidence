@@ -180,3 +180,22 @@ adaptateur masqué mesuré sur `adverse` (complète H3).
 **Prochaine mesure (avant toute nouvelle correction)** : la variance. Ré-entraîner l'étape 3 ET l'étape 4 avec une
 autre graine ; si l'écart d'acces_reco entre graines est du même ordre que l'écart 3 → 4, H7 est du bruit ; sinon,
 rééquilibrer (sur-échantillonner acces_reco et escalade dans entrainement_ua).
+
+## Étape 5 — variance d'une graine à l'autre (conçue le 02/12, AVANT toute mesure)
+
+**Question** : la perte de l'étape 4 (F1 0,884 → 0,818, acces_reco 345 → 106 détectées) vient-elle de l'augmentation
+ou du hasard d'un entraînement ? **Protocole (figé)** : noyau `axlaho/lora-a-variance`, même script que les étapes 3
+et 4, seule la graine change (20261202 au lieu de 20261128 : initialisation LoRA + ordre des lots). Deux adaptateurs :
+étape 3 brut (`entrainement`) et étape 4 (`entrainement_ua`). Prédictions sur test, adverse, adverse_ua.
+
+**Règle de décision (figée)** — avec B = écart de F1 entre graines (max des deux configurations, en valeur absolue)
+et D = moyenne étape 3 − moyenne étape 4 (deux graines chacune) :
+
+| cas | verdict | suite |
+|---|---|---|
+| D ≤ B | H7 relevait du bruit : la perte n'est pas attribuable à l'augmentation | pas de rééquilibrage ; rapporter la variance |
+| D ≥ 2 B **et** acces_reco détectées plus bas à l'étape 4 pour les DEUX graines | perte due à l'augmentation | rééquilibrer (sur-échantillonner acces_reco et escalade) |
+| entre les deux | non tranché | le dire ; une troisième graine seulement si l'utilisateur le décide |
+
+H5 et H6 sont aussi remesurées sur la seconde graine : elles ne sont considérées robustes que si la bascule reste
+< 20 % pour les deux graines.
