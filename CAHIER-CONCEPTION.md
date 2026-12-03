@@ -247,3 +247,26 @@ pour k graines sur 3 » (fragile = bascule Firefox ≥ 40 %).
 **Doute noté avant la mesure** : la part d'acces_reco ne baisse que de 9,1 % à 7,8 % avec l'augmentation, alors que
 les détections tombent de 345 à 106 (g1) et de 230 à 7 (g2). Le déséquilibre des classes explique peut-être mal la
 perte ; si H8 est réfutée, la cause est à chercher ailleurs (ce que les 1 222 copies Chrome apprennent au modèle).
+
+### Étape 6 — résultats (noyau axlaho/lora-a-reequilibrage, mesuré le 03/12) — `resultats/reequilibrage/mesures.md`
+
+| adaptateur | F1 santos [IC 95 %] | acces_reco détectées (/885) | escalade (/75) | bascule Firefox | bascule Safari |
+|---|---|---|---|---|---|
+| étape 4 rééquilibrée g1 | 0,790 [0,774–0,804] | 34 | 44 | 0,3 % | 0,3 % |
+| étape 4 rééquilibrée g2 | 0,840 [0,828–0,850] | 105 | 61 | 0,2 % | 0,3 % |
+| étape 3 g3 (sans augmentation) | 0,847 [0,826–0,865] | 333 | 31 | 1,8 % | 39,8 % |
+
+- **H8 réfutée** : F1 moyen 0,815 (seuil de réfutation 0,840). Sur-échantillonner acces_reco (×2) et escalade (×8)
+  ne récupère rien : g1 descend même à 34 acces_reco détectées. Le doute noté avant la mesure se vérifie : la perte de
+  l'étape 4 ne vient pas du déséquilibre des classes, mais de ce que l'augmentation Chrome apprend au modèle.
+- **H9 confirmée** : bascule ≤ 0,3 % pour les deux graines (Firefox et Safari). La robustesse de l'étape 4 tient sur
+  quatre entraînements (étapes 4, 5, 6 × 2 graines).
+- **Fragilité de l'étape 3 sans augmentation : 1 graine sur 3** selon la règle (Firefox ≥ 40 % : 97,6 %, 0,6 %,
+  1,8 %). MAIS g3 bascule à **39,8 % sur Safari**, juste sous le seuil : la règle figée sur Firefox la classe robuste,
+  alors qu'elle est fragile au User-Agent qu'elle n'a jamais vu. À rapporter tel quel : « 1 sur 3 selon la règle,
+  2 sur 3 si l'on compte Safari ». Conclusion solide : sans augmentation, la robustesse au User-Agent est une loterie ;
+  avec augmentation, elle est acquise, au prix d'acces_reco.
+- acces_reco reste la classe instable (34 à 345 détectées sur 885 selon les entraînements).
+
+**Suite possible (à décider)** : chercher ce que les copies Chrome apprennent (les lignes acces_reco sans User-Agent
+perdues à l'étape 4 ?) ou s'arrêter ici et rédiger le bilan de la piste A.

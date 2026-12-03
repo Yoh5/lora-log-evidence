@@ -1,0 +1,58 @@
+{
+ "modele": "Qwen/Qwen2.5-1.5B-Instruct",
+ "limite": 0,
+ "lora": {
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj"
+  ],
+  "task_type": "CAUSAL_LM"
+ },
+ "epoques": 2,
+ "lr": 0.0002,
+ "lot_effectif": 16,
+ "runs": [
+  [
+   "g1_reeq",
+   "entrainement_ua",
+   20261128,
+   {
+    "webshell": 10,
+    "escalade": 8,
+    "acces_reco": 2
+   }
+  ],
+  [
+   "g2_reeq",
+   "entrainement_ua",
+   20261202,
+   {
+    "webshell": 10,
+    "escalade": 8,
+    "acces_reco": 2
+   }
+  ],
+  [
+   "g3_etape3",
+   "entrainement",
+   20261203,
+   {
+    "webshell": 10,
+    "escalade": 6
+   }
+  ]
+ ],
+ "durees_s": {
+  "entrainement_g1_reeq": 4624.874067783356,
+  "total_g1_reeq": 6011.933121204376,
+  "entrainement_g2_reeq": 4625.871785402298,
+  "total_g2_reeq": 6014.14718914032,
+  "entrainement_g3_etape3": 3605.856326341629,
+  "total_g3_etape3": 4992.382130622864
+ }
+}

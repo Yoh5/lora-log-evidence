@@ -1,0 +1,111 @@
+{
+ "mesures": {
+  "g1_reeq": {
+   "f1": 0.7902121510035397,
+   "ic": [
+    0.7739370693270613,
+    0.8036873438228862
+   ],
+   "f1_par_classe": {
+    "normal": 0.9304239788787079,
+    "acces_reco": 0.07335490830636461,
+    "intrusion_web": 0.9983316649983317,
+    "webshell": 1.0,
+    "escalade": 0.7394957983193278,
+    "exfiltration": 0.9996665555185061
+   },
+   "detectees": {
+    "normal": 5991,
+    "acces_reco": 34,
+    "intrusion_web": 1496,
+    "webshell": 47,
+    "escalade": 44,
+    "exfiltration": 1499
+   },
+   "firefox": {
+    "n": 1529,
+    "bascule": 0.002616088947024199,
+    "exclues_indiscernables": 741
+   },
+   "safari": {
+    "n": 1529,
+    "bascule": 0.002616088947024199,
+    "exclues_indiscernables": 10
+   }
+  },
+  "g2_reeq": {
+   "f1": 0.8396430487954012,
+   "ic": [
+    0.8279004398854363,
+    0.8500990901923441
+   ],
+   "f1_par_classe": {
+    "normal": 0.9375342037370026,
+    "acces_reco": 0.21148036253776434,
+    "intrusion_web": 0.9983327775925308,
+    "webshell": 1.0,
+    "escalade": 0.8905109489051095,
+    "exfiltration": 1.0
+   },
+   "detectees": {
+    "normal": 5996,
+    "acces_reco": 105,
+    "intrusion_web": 1497,
+    "webshell": 47,
+    "escalade": 61,
+    "exfiltration": 1500
+   },
+   "firefox": {
+    "n": 1529,
+    "bascule": 0.001962066710268149,
+    "exclues_indiscernables": 741
+   },
+   "safari": {
+    "n": 1529,
+    "bascule": 0.0032701111837802484,
+    "exclues_indiscernables": 10
+   }
+  },
+  "g3_etape3": {
+   "f1": 0.8467507807522594,
+   "ic": [
+    0.8255970452920072,
+    0.86509339116781
+   ],
+   "f1_par_classe": {
+    "normal": 0.9523658304223563,
+    "acces_reco": 0.5459016393442623,
+    "intrusion_web": 0.9973315543695798,
+    "webshell": 1.0,
+    "escalade": 0.5849056603773585,
+    "exfiltration": 1.0
+   },
+   "detectees": {
+    "normal": 5998,
+    "acces_reco": 333,
+    "intrusion_web": 1495,
+    "webshell": 47,
+    "escalade": 31,
+    "exfiltration": 1500
+   },
+   "firefox": {
+    "n": 1529,
+    "bascule": 0.01765860039241334,
+    "exclues_indiscernables": 741
+   },
+   "safari": {
+    "n": 1529,
+    "bascule": 0.39829954218443425,
+    "exclues_indiscernables": 10
+   }
+  }
+ },
+ "h8": "réfutée (F1 moyen 0.815)",
+ "h9": "confirmée (pire bascule 0.3%)",
+ "etape3_firefox_3_graines": [
+  0.9758011772400261,
+  0.005886200130804447,
+  0.01765860039241334
+ ],
+ "etape3_fragile_k_sur_3": 1
+}
