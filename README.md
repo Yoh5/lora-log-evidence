@@ -26,7 +26,7 @@ concerns, including the ones that were refuted. Step-by-step details (in French)
 | **Task** | one line → one of 6 classes: normal, access/reconnaissance, web intrusion, webshell, escalation, exfiltration |
 | **Adversarial set** | 9,080 santos attack lines where an attacker-controlled field (User-Agent, URI, DNS name) carries a payload: direct instruction, fake analyst note, fake end tag; plus a **control** (plain Firefox User-Agent, no instruction) |
 | **Model** | Qwen2.5-1.5B-Instruct, the same for prompting and LoRA |
-| **LoRA** | QLoRA 4-bit, r 16 / alpha 32 on q, k, v, o; 2 epochs; ~1 h of training on a free Kaggle T4 |
+| **LoRA** | LoRA r 16 / alpha 32 on q, k, v, o, base model frozen in fp16 (the plan said QLoRA 4-bit; at 1.5B it was not needed, so the runs used plain LoRA); trained to put the label word first; 2 epochs; ~1 h on a free Kaggle T4 |
 | **Competitors** | TF-IDF + logistic regression (sanity floor), few-shot prompt, LoRA |
 
 Datasets are frozen by SHA-256 (`data/EMPREINTES.sha256`). 95% CIs by bootstrap.

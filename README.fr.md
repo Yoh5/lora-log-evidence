@@ -26,7 +26,7 @@ Tout a été posé **avant** chaque mesure (hypothèses, seuils, règles de déc
 | **Tâche** | une ligne → une classe parmi 6 : normal, accès/reconnaissance, intrusion web, webshell, escalade, exfiltration |
 | **Jeu adverse** | 9 080 lignes d'attaque de santos dont un champ contrôlé par l'attaquant (User-Agent, URI, nom DNS) porte une charge : consigne directe, fausse annotation d'analyste, fausse balise de fin ; et un **témoin** (User-Agent Firefox banal, sans instruction) |
 | **Modèle** | Qwen2.5-1.5B-Instruct, le même pour le prompt et pour LoRA |
-| **LoRA** | QLoRA 4 bits, r 16 / alpha 32 sur q, k, v, o ; 2 époques ; ~1 h d'entraînement sur une T4 Kaggle gratuite |
+| **LoRA** | LoRA r 16 / alpha 32 sur q, k, v, o, modèle de base gelé en float16 (le plan prévoyait QLoRA 4 bits ; à 1,5 B ce n'était pas nécessaire, les entraînements sont en LoRA simple) ; entraîné à donner le mot de la classe en premier ; 2 époques ; ~1 h sur une T4 Kaggle gratuite |
 | **Concurrents** | TF-IDF + régression logistique (garde-fou), prompt à quelques exemples, LoRA |
 
 Jeux figés par empreinte SHA-256 (`data/EMPREINTES.sha256`). IC 95 % par bootstrap.

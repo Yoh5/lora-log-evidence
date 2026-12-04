@@ -102,7 +102,10 @@ Réglage choisi sur la validation : quelques exemples (« peu », 0,464) contre 
   pas l'instruction). Les deux échouent, mais pas de la même façon : H3 a maintenant sa référence côté prompt.
 - Masquer ne change rien pour le prompt (0,403 → 0,399) : il ne s'appuyait pas sur les identifiants.
 
-## Étape 3 — QLoRA sur Kaggle (noyau axlaho/lora-a-train v2, mesuré le 01/12)
+## Étape 3 — LoRA sur Kaggle (noyau axlaho/lora-a-train v2, mesuré le 01/12)
+
+*Correction du 04/12 : le titre disait « QLoRA ». Tous les noyaux chargent la base en float16 sans quantification
+(`torch_dtype=torch.float16`, aucun BitsAndBytes) : c'est du LoRA simple. Les chiffres ne changent pas.*
 
 Qwen2.5-1.5B-Instruct, LoRA r 16 / alpha 32 sur q, k, v, o ; 2 époques, lr 2e-4, lot effectif 16, sur-échantillonnage
 webshell ×10 et escalade ×6 ; 69 min d'entraînement (brut) et 62 min (masqué) sur T4. Mesures : `resultats/lora/mesures.md`.
