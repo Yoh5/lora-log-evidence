@@ -127,7 +127,7 @@ do not report seed variance — the four axes of this work.
 
 Kaggle notebooks (sources in `kaggle/`): prompt baseline, LoRA training, User-Agent augmentation, seed variance,
 rebalancing. Local measurements: `resultats/*/mesures.md`, computed from the downloaded predictions
-(`python -m adaptateur_a.mesurer…`). The augmented adapter is published on Hugging Face (see below).
+(`python -m adaptateur_a.mesurer…`). The augmented adapter is on Hugging Face: [Yoh5/lora-log-evidence](https://huggingface.co/Yoh5/lora-log-evidence).
 
 ## Licence
 

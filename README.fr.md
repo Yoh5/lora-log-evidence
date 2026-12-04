@@ -128,7 +128,7 @@ pas l'injection et ne rapportent pas la variance entre graines. Ce sont précis�
 
 Noyaux Kaggle (privés) : `axlaho/lora-a-prompt-baseline`, `lora-a-train`, `lora-a-ua`, `lora-a-variance`,
 `lora-a-reequilibrage` (sources dans `kaggle/`). Mesures locales : `resultats/*/mesures.md`, produites à partir des
-prédictions téléchargées. Les adaptateurs sont dans `resultats/*/adaptateur_*` (hors git).
+prédictions téléchargées. L’adaptateur augmenté est sur Hugging Face : [Yoh5/lora-log-evidence](https://huggingface.co/Yoh5/lora-log-evidence).
 
 ## Suite possible
 
